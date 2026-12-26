@@ -45,7 +45,7 @@
   become: true
   ansible.builtin.copy:
     dest: "{{ item.dest }}"
-    mode: '0400'
+    mode: '0600'
     content: |
       {{ item.content }}
   loop:
@@ -54,12 +54,8 @@
     - dest: "{{ ssh_pub }}"
       content: "{{ enc_id_rsa_pub }}"
   when: enc_id_rsa_key is not undefined and enc_id_rsa_pub is not undefined
-  register: result
-  tags: ssh
-
-- name: Print variables
-  ansible.builtin.debug:
-    var: result
+  no_log: true
+  diff: false
   tags: ssh
 
 - name: Make ~/.kube Directory
@@ -102,6 +98,7 @@
     - { from: 'https://{{ enc_gh_user }}:{{ enc_gh_token }}@github.com/{{ enc_gh_user }}/kubya.git', to: '{{ local_ws }}/kubya', version: 'dev' }
     - { from: 'https://{{ enc_gh_user }}:{{ enc_gh_token }}@github.com/{{ enc_gh_user }}/kubya-playbooks.git', to: '{{ local_ws }}/playbooks', version: 'dev' }
     - { from: 'https://{{ enc_gh_user }}:{{ enc_gh_token }}@github.com/{{ enc_gh_user }}/jenkins-docker.git', to: '{{ local_ws }}/jenkins-docker', version: 'dev' }
+  no_log: true
   when: git_clone
   tags:
     - git_clone
@@ -223,8 +220,7 @@
 #     paths: "{{ item }}"
 #     patterns: "*.sh"
 #     hidden: true
-#     recurse: true
-#     use_regex: false
+# #     use_regex: false
 #   loop:
 #     - "{{ local_bin }}"
 #     - "{{ local_ws }}"
@@ -264,7 +260,6 @@
   ansible.builtin.file:
     path: "{{ local_ws }}"
     mode: "0755"
-    recurse: true
     state: directory
 
 - name: Check config.yml of the k9s
@@ -316,9 +311,10 @@
     dest: "{{ aval_pw_file }}"
     content: |
       {{ enc_aval_pw }}
-  register: result
-  ignore_errors: true
-
-- name: Print variables
-  ansible.builtin.debug:
-    var: result
+    mode: '0600'
+    owner: root
+    group: root
+  no_log: true
+  diff: false
+  when: enc_aval_pw is defined
+  tags: vault_password
