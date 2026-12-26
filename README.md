@@ -329,3 +329,7 @@ ansible-playbook playbook.yml --start-at-task="Create SSH directory"
 ---
 
 ⭐ 이 프로젝트가 유용하다면 Star를 눌러주세요!
+
+## Deployment notes
+
+Supply SSH and Vault values via encrypted variables. SSH material and the Vault password file use mode 0600. Existing workspace children keep their permissions. Review historical logs and credentials separately.
