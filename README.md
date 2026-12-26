@@ -4,6 +4,8 @@ CLI 패키지, SSH, Kubernetes, Git 작업 공간과 사용자 설정을 태그�
 
 처음에는 `--tags ssh`로 범위를 제한하세요. 전체 실행은 Git 작업 트리와 셸 설정까지 변경할 수 있습니다.
 
+[전체 Ansible Role 목록과 사용 가이드](https://github.com/codesuiteapp/ansible-roles/blob/main/docs/roles.md)
+
 ## 사용 가이드
 
 1. [설치와 첫 실행](docs/getting-started.md)
